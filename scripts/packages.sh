@@ -5,14 +5,16 @@ packages=(
     bash-completion
     ca-certificates
     curl
+    fzf
     git
     gnupg
     libccid
     pcscd
     pinentry-curses
+    ripgrep
     scdaemon
     tmux
-    vim
+    wl-clipboard
 )
 missing=()
 

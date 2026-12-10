@@ -19,9 +19,15 @@ alias grep='grep --color=auto'
 # Prompt
 export PS1='\[\033[1;32m\]\u@\h:\[\033[1;34m\]\w\[\033[0m\]\$ '
 
+# Neovim is built from source into ~/.local/bin
+if [[ -d "$HOME/.local/bin" && ":$PATH:" != *":$HOME/.local/bin:"* ]]; then
+    PATH="$HOME/.local/bin:$PATH"
+fi
+
 # Default editor
-alias v=vim
-export EDITOR=vim
+alias v=nvim
+export EDITOR=nvim
+export VISUAL=nvim
 
 # GPG / SSH
 export GPG_TTY=$(tty)

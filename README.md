@@ -13,7 +13,7 @@ Run the installer as your normal user with sudo access:
 
 The installer first checks Debian's package database and runs `sudo apt update`
 and `sudo apt install --yes` only if required packages are missing. It installs
-Vim, tmux, Git, curl, CA certificates, Bash completion, and GnuPG with terminal
+tmux, fzf, ripgrep, wl-clipboard, Git, curl, CA certificates, Bash completion, and GnuPG with terminal
 pinentry and PC/SC smartcard support. If sudo is missing, install it as root
 and grant your user sudo access before running the installer.
 
@@ -24,14 +24,24 @@ backup is never overwritten.
 Application-specific setup lives in `scripts/` and runs after the dotfiles are
 linked. GnuPG setup downloads and imports the public key from
 https://keys.openpgp.org/vks/v1/by-keyid/95D4AD82935C1692, so it requires an
-internet connection. Vim setup installs vim-plug only
-when `~/.vim/autoload/plug.vim` is missing. Run `:PlugInstall` in Vim to install
-the configured plugins. Vim creates `~/.vim/undodir` with private permissions
-on startup for persistent undo.
+internet connection. Neovim is built from source
+because Debian 13 ships Neovim 0.10, while the configuration uses the plugin
+manager built into Neovim 0.12+ (`vim.pack`). `scripts/neovim.sh` installs the
+build dependencies, clones Neovim into `~/.local/src/neovim`, checks out the
+pinned tag (`v0.13.0`; override with `NEOVIM_VERSION=vX.Y.Z`) and installs it
+into `~/.local`. It does nothing if that version is already installed.
+Plugins are downloaded on the first start of Neovim at the commits recorded in
+`dot-config/nvim/nvim-pack-lock.json`; update them with
+`:lua vim.pack.update()` and commit the changed lockfile.
+`scripts/texlab.sh` installs the texlab LaTeX language server (pinned release,
+checksum verified) into `~/.local/bin`. texlab builds LaTeX documents with
+latexmk on save and opens the PDF in zathura; latexmk, a TeX distribution and
+zathura are not installed by these scripts. The OCaml language server is used when
+`ocamllsp` is on `PATH` (`opam install ocaml-lsp-server`). Undo history is kept in `~/.local/state/nvim/undo`.
 
 Scripts can also be run individually, for example:
 
 ```sh
 bash scripts/packages.sh
-bash scripts/vim.sh
+bash scripts/neovim.sh
 ```
