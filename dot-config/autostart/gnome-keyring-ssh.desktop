@@ -1,0 +1,5 @@
+# gpg-agent is the SSH agent (keys on the smartcard).
+[Desktop Entry]
+Type=Application
+Name=SSH Key Agent
+Hidden=true

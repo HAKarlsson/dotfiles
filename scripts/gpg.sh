@@ -25,3 +25,14 @@ if [[ "$received" != "$fingerprint" ]]; then
 fi
 
 gpg --batch --import "$tmp/key.asc"
+
+# gpg-agent is the SSH agent. Debian enables GNOME's and OpenSSH's agents for
+# all users (in /etc/systemd/user), so mask them for this user.
+if systemctl --user show-environment >/dev/null 2>&1; then
+    for unit in gcr-ssh-agent.socket gcr-ssh-agent.service ssh-agent.socket ssh-agent.service; do
+        if systemctl --user cat "$unit" >/dev/null 2>&1 \
+            && [[ "$(systemctl --user is-enabled "$unit" 2>/dev/null)" != masked ]]; then
+            systemctl --user mask --now "$unit"
+        fi
+    done
+fi
