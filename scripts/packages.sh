@@ -5,6 +5,7 @@ packages=(
     bash-completion
     ca-certificates
     curl
+    fontconfig
     fzf
     git
     gnupg
@@ -14,6 +15,7 @@ packages=(
     ripgrep
     scdaemon
     tmux
+    unzip
     wl-clipboard
 )
 missing=()

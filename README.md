@@ -14,8 +14,8 @@ Run the installer as your normal user with sudo access:
 
 The installer first checks Debian's package database and runs `sudo apt update`
 and `sudo apt install --yes` only if required packages are missing. It installs
-tmux, fzf, ripgrep, wl-clipboard, Git, curl, CA certificates, Bash completion, and GnuPG with terminal
-pinentry and PC/SC smartcard support. If sudo is missing, install it as root
+tmux, fzf, ripgrep, wl-clipboard, Git, curl, CA certificates, Bash completion,
+unzip, fontconfig, and GnuPG with terminal pinentry and PC/SC smartcard support. If sudo is missing, install it as root
 and grant your user sudo access before running the installer.
 
 Keep the repository in its installed location: `dot-*` files are symlinked into
@@ -30,7 +30,7 @@ also merges any updates into a key already in the keyring. It requires an
 internet connection. Neovim is built from source
 because Debian 13 ships Neovim 0.10, while the configuration uses the plugin
 manager built into Neovim 0.12+ (`vim.pack`). `scripts/neovim.sh` installs the
-build dependencies, clones Neovim into `~/.local/src/neovim`, checks out the
+build dependencies (build-essential, cmake, curl, gettext, Git, ninja-build), clones Neovim into `~/.local/src/neovim`, checks out the
 pinned tag (`v0.13.0`; override with `NEOVIM_VERSION=vX.Y.Z`) and installs it
 into `~/.local`. It does nothing if that version is already installed.
 Plugins are downloaded on the first start of Neovim at the commits recorded in
@@ -41,6 +41,9 @@ checksum verified) into `~/.local/bin`. texlab builds LaTeX documents with
 latexmk on save and opens the PDF in zathura; latexmk, a TeX distribution and
 zathura are not installed by these scripts. The OCaml language server is used when
 `ocamllsp` is on `PATH` (`opam install ocaml-lsp-server`). Undo history is kept in `~/.local/state/nvim/undo`.
+
+`scripts/fonts.sh` installs the Source Code Pro font used by Alacritty (pinned
+Adobe release, checksum verified) into `~/.local/share/fonts`.
 
 Scripts can also be run individually, for example:
 
