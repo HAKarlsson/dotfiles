@@ -1,0 +1,11 @@
+[Unit]
+Description=Update Flatpak applications and runtimes daily
+
+[Timer]
+OnBootSec=15min
+OnUnitActiveSec=1d
+Persistent=true
+RandomizedDelaySec=10min
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,6 @@
+# Do not run GNOME Software in the background; Debian packages are updated by
+# unattended-upgrades and Flatpaks by flatpak-update.timer.
+[Desktop Entry]
+Type=Application
+Name=GNOME Software
+Hidden=true

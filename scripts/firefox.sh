@@ -43,3 +43,7 @@ if [[ "$(xdg-settings get default-web-browser 2>/dev/null)" != "$app.desktop" ]]
     xdg-settings set default-web-browser "$app.desktop"
     printf 'Set %s as the default web browser\n' "$app"
 fi
+
+# Keep Flatpaks updated (GNOME Software no longer runs in the background).
+systemctl --user daemon-reload
+systemctl --user enable --now flatpak-update.timer

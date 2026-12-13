@@ -49,7 +49,9 @@ Adobe release, checksum verified) into `~/.local/share/fonts`.
 
 `scripts/firefox.sh` installs Flatpak, adds the Flathub remote and installs
 Firefox from Flathub system-wide, removes Debian's `firefox-esr` and makes the
-Flatpak Firefox the default web browser. Outside a GNOME session it does nothing.
+Flatpak Firefox the default web browser. It also enables `flatpak-update.timer`,
+which updates Flatpaks daily, since GNOME Software is kept from running in the
+background (`~/.config/autostart`). Outside a GNOME session it does nothing.
 
 `scripts/gnome.sh` sets GNOME keyboard shortcuts: Super+1–9 switches to that
 workspace, Super+Shift+1–9 moves the active window there, Super+Return opens
