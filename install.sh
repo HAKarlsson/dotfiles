@@ -43,7 +43,9 @@ for entry in "$dotfiles_dir"/dot-*; do
 done
 
 # Remove links into this repository whose source no longer exists, e.g. after a
-# file was deleted from the repository. Search as deep as the deepest dotfile.
+# file was deleted from the repository. Search one level deeper than the
+# deepest dotfile, which also covers links to them such as systemd's
+# timers.target.wants/ entries.
 depth=1
 while IFS= read -r -d '' source; do
     relative_path="${source#"$dotfiles_dir"/}"
@@ -53,7 +55,7 @@ done < <(find "$dotfiles_dir" -path "$dotfiles_dir/.git" -prune -o -path "$dotfi
 while IFS= read -r -d '' link; do
     rm -f -- "$link"
     printf 'Removed stale link %s\n' "$link"
-done < <(find "$HOME" -maxdepth "$depth" -xtype l -lname "$dotfiles_dir/*" -print0 2>/dev/null)
+done < <(find "$HOME" -maxdepth "$(( depth + 1 ))" -xtype l -lname "$dotfiles_dir/*" -print0 2>/dev/null)
 
 for script in "$dotfiles_dir"/scripts/*.sh; do
     [[ "$script" == "$dotfiles_dir/scripts/packages.sh" ]] && continue
