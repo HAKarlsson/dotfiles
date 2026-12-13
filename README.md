@@ -1,7 +1,8 @@
 # Dotfiles
 
 Personal dotfiles for Debian. Rootless Docker is assumed to be configured
-separately; the Bash configuration sets `DOCKER_HOST` to its per-user socket.
+separately; when it is installed, the Bash configuration sets `DOCKER_HOST` to
+its per-user socket.
 
 ## Installation
 

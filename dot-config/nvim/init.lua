@@ -10,7 +10,7 @@ vim.cmd.colorscheme('wildcharm')
 
 vim.opt.number = true
 vim.opt.mouse = 'a'  -- Neovim's default is 'nvi'
-vim.opt.signcolumn = 'auto'
+vim.opt.signcolumn = 'yes'
 vim.opt.shortmess:append('I')
 vim.opt.splitright = true
 vim.opt.splitbelow = true
