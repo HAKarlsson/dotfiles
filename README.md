@@ -15,8 +15,11 @@ Run the installer as your normal user with sudo access:
 The installer first checks Debian's package database and runs `sudo apt update`
 and `sudo apt install --yes` only if required packages are missing. It installs
 tmux, fzf, ripgrep, wl-clipboard, Git, curl, CA certificates, Bash completion,
-unzip, fontconfig, and GnuPG with terminal pinentry and PC/SC smartcard support. If sudo is missing, install it as root
-and grant your user sudo access before running the installer.
+unzip, fontconfig, unattended-upgrades, and GnuPG with terminal pinentry and
+PC/SC smartcard support. It turns on automatic updates by writing
+`/etc/apt/apt.conf.d/20auto-upgrades` (with sudo) when that file is missing or
+differs. If sudo is missing, install it as root and grant your user sudo access
+before running the installer.
 
 Keep the repository in its installed location: `dot-*` files are symlinked into
 your home directory. Existing files at those paths are deleted and replaced by
