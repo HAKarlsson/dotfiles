@@ -1,0 +1,16 @@
+# Paths and patterns restic skips when backing up ~ (see dot-local/bin/backup).
+# Caches and data that can be downloaded or rebuilt.
+$HOME/.cache
+$HOME/.local/share/Trash
+$HOME/.local/share/docker
+$HOME/.local/share/claude/versions
+$HOME/.local/src/neovim
+$HOME/.local/src/polyml
+$HOME/.local/src/holbuild
+$HOME/.local/opt
+$HOME/.var/app/*/cache
+# Build output inside projects.
+.holbuild
+node_modules
+__pycache__
+.venv

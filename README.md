@@ -81,6 +81,7 @@ Scripts in `optional/` are not run by the installer; run them when needed:
 bash optional/docker.sh
 bash optional/polyml.sh
 bash optional/holbuild.sh
+bash optional/restic.sh
 ```
 
 - `docker.sh` adds Docker's apt repository (key fingerprint checked), installs
@@ -94,3 +95,17 @@ bash optional/holbuild.sh
   [holbuild](https://github.com/HOL-Theorem-Prover/holbuild) in
   `~/.local/src/holbuild` and links it into `~/.local/bin`. Run it again to
   update; it rebuilds only when there are new commits. It needs Poly/ML.
+- `restic.sh` sets up daily [restic](https://restic.net) backups of `~` to
+  Scaleway Object Storage. Run it in a terminal in the desktop session: it
+  installs restic, asks for the bucket, region, Scaleway API key and repository
+  password, stores the secrets in GNOME Keyring, creates the repository if
+  needed and enables `restic-backup.timer`. The bucket and region are kept in
+  `~/.config/restic/repository`, outside the repository. Caches and rebuildable
+  data listed in `~/.config/restic/excludes` are skipped. Keep the repository
+  password and API key in a password manager too, or the backups cannot be
+  restored elsewhere.
+
+  `backup` runs a backup and forgets old snapshots (7 daily, 4 weekly,
+  12 monthly). With arguments it runs restic against the repository, for
+  example `backup snapshots` or `backup restore latest --target ~/restore`.
+  A failed scheduled backup shows a desktop notification.

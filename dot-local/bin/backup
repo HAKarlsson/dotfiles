@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+# Back up the home folder with restic (set up by optional/restic.sh).
+#   backup             back up ~ and forget old snapshots
+#   backup ARGS...     run "restic ARGS" against the repository, for example
+#                      backup snapshots, backup restore latest --target DIR
+# The repository password and S3 keys are read from GNOME Keyring.
+set -euo pipefail
+
+config="${XDG_CONFIG_HOME:-$HOME/.config}/restic"
+if [[ ! -r "$config/repository" ]]; then
+    printf 'Backups are not set up; run optional/restic.sh in ~/.dotfiles.\n' >&2
+    exit 1
+fi
+# Defines RESTIC_REPOSITORY and S3_REGION.
+. "$config/repository"
+
+secret() {
+    if ! secret-tool lookup service restic-backup key "$1"; then
+        printf 'No %s in GNOME Keyring; run optional/restic.sh.\n' "$1" >&2
+        return 1
+    fi
+}
+AWS_ACCESS_KEY_ID="$(secret aws-access-key-id)"
+AWS_SECRET_ACCESS_KEY="$(secret aws-secret-access-key)"
+export RESTIC_REPOSITORY AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY
+export RESTIC_PASSWORD_COMMAND='secret-tool lookup service restic-backup key password'
+
+restic=(restic -o "s3.region=$S3_REGION")
+
+if (( $# > 0 )); then
+    exec "${restic[@]}" "$@"
+fi
+
+"${restic[@]}" backup --one-file-system --exclude-caches \
+    --exclude-file "$config/excludes" --tag home "$HOME"
+"${restic[@]}" forget --tag home --group-by host,tags \
+    --keep-daily 7 --keep-weekly 4 --keep-monthly 12 --prune

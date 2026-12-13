@@ -1,0 +1,10 @@
+[Unit]
+Description=Notify that the restic backup failed
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/gdbus call --session --dest org.freedesktop.Notifications \
+    --object-path /org/freedesktop/Notifications \
+    --method org.freedesktop.Notifications.Notify \
+    "Backup" 0 "dialog-error" "Backup failed" \
+    "See: journalctl --user -u restic-backup" "[]" "{'urgency': <byte 2>}" 0

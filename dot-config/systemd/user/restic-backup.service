@@ -1,0 +1,9 @@
+[Unit]
+Description=Back up the home folder with restic
+OnFailure=restic-backup-failed.service
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/backup
+Nice=19
+IOSchedulingClass=idle
