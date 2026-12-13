@@ -10,6 +10,7 @@
 	gpgSign = true
 [push]
 	default = current
+	autoSetupRemote = true
 [pull]
 	rebase = true
 [core]
