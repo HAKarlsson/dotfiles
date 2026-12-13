@@ -45,6 +45,16 @@ zathura are not installed by these scripts. The OCaml language server is used wh
 `scripts/fonts.sh` installs the Source Code Pro font used by Alacritty (pinned
 Adobe release, checksum verified) into `~/.local/share/fonts`.
 
+`scripts/gnome.sh` sets GNOME keyboard shortcuts: Super+1–9 switches to that
+workspace, Super+Shift+1–9 moves the active window there, Super+Return opens
+`x-terminal-emulator` and Super+W opens the default web browser. Alacritty is
+installed if missing and selected as `x-terminal-emulator` with
+`update-alternatives`.
+GNOME's own Super+number application shortcuts are turned off. Workspaces are
+fixed at 4 (override with `GNOME_WORKSPACES=N`). Other custom shortcuts are kept,
+except ones also bound to Super+Return. Outside a GNOME session the script does
+nothing.
+
 Scripts can also be run individually, for example:
 
 ```sh
