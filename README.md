@@ -1,8 +1,8 @@
 # Dotfiles
 
-Personal dotfiles for Debian. Rootless Docker is assumed to be configured
-separately; when it is installed, the Bash configuration sets `DOCKER_HOST` to
-its per-user socket.
+Personal dotfiles for Debian. When rootless Docker is installed (see
+`optional/docker.sh`), the Bash configuration sets `DOCKER_HOST` to its per-user
+socket.
 
 ## Installation
 
@@ -65,3 +65,25 @@ Scripts can also be run individually, for example:
 bash scripts/packages.sh
 bash scripts/neovim.sh
 ```
+
+## Optional tools
+
+Scripts in `optional/` are not run by the installer; run them when needed:
+
+```sh
+bash optional/docker.sh
+bash optional/polyml.sh
+bash optional/holbuild.sh
+```
+
+- `docker.sh` adds Docker's apt repository (key fingerprint checked), installs
+  Docker CE, disables the rootful daemon and sets Docker up rootless as a
+  systemd user service.
+- `polyml.sh` builds Poly/ML from source, pinned to `v5.9.2` (override with
+  `POLYML_VERSION=vX.Y.Z`). The source is in `~/.local/src/polyml`, it is
+  installed into `~/.local/opt/polyml` and its programs are linked into
+  `~/.local/bin`.
+- `holbuild.sh` builds the latest
+  [holbuild](https://github.com/HOL-Theorem-Prover/holbuild) in
+  `~/.local/src/holbuild` and links it into `~/.local/bin`. Run it again to
+  update; it rebuilds only when there are new commits. It needs Poly/ML.
