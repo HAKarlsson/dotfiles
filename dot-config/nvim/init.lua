@@ -5,9 +5,9 @@
 -- termguicolors (auto-detected), incsearch, hlsearch, smarttab.
 vim.g.mapleader = ' '
 
+vim.opt.background = 'light'
 vim.cmd.colorscheme('wildcharm')
 
-vim.opt.background = 'light'
 vim.opt.number = true
 vim.opt.mouse = 'a'  -- Neovim's default is 'nvi'
 vim.opt.signcolumn = 'auto'
@@ -147,18 +147,6 @@ vim.api.nvim_create_autocmd('BufReadPost', {
         if mark[1] > 1 and mark[1] <= lines then
             pcall(vim.api.nvim_win_set_cursor, 0, mark)
         end
-    end,
-})
-
--- Clean up trailing whitespace on save, keeping the view in place.
--- Markdown is skipped: two trailing spaces there mean a line break.
-vim.api.nvim_create_autocmd('BufWritePre', {
-    group = group,
-    callback = function()
-        if vim.bo.filetype == 'markdown' then return end
-        local view = vim.fn.winsaveview()
-        vim.cmd([[silent keepjumps keeppatterns %s/\s\+$//e]])
-        vim.fn.winrestview(view)
     end,
 })
 
