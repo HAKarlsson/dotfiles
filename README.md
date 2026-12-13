@@ -22,8 +22,9 @@ your home directory. Existing files are moved to a `.backup` path; an existing
 backup is never overwritten.
 
 Application-specific setup lives in `scripts/` and runs after the dotfiles are
-linked. GnuPG setup downloads and imports the public key from
-https://keys.openpgp.org/vks/v1/by-keyid/95D4AD82935C1692, so it requires an
+linked. GnuPG setup downloads the public key from keys.openpgp.org, checks that
+its fingerprint is 9839E5ABAF9D8843EC9BDF2F95D4AD82935C1692 and imports it, which
+also merges any updates into a key already in the keyring. It requires an
 internet connection. Neovim is built from source
 because Debian 13 ships Neovim 0.10, while the configuration uses the plugin
 manager built into Neovim 0.12+ (`vim.pack`). `scripts/neovim.sh` installs the
