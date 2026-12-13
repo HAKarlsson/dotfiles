@@ -8,7 +8,6 @@ bash "$dotfiles_dir/scripts/packages.sh"
 link_config() {
     local source="$1"
     local target="$2"
-    local backup="${target}.backup"
 
     mkdir -p -- "$(dirname -- "$target")"
 
@@ -16,13 +15,13 @@ link_config() {
         return
     fi
 
+    if [[ -d "$target" && ! -L "$target" ]]; then
+        printf 'Cannot link %s: it is a directory\n' "$target" >&2
+        return 1
+    fi
     if [[ -e "$target" || -L "$target" ]]; then
-        if [[ -e "$backup" || -L "$backup" ]]; then
-            printf 'Cannot back up %s: %s already exists\n' "$target" "$backup" >&2
-            return 1
-        fi
-        mv -- "$target" "$backup"
-        printf 'Backed up %s to %s\n' "$target" "$backup"
+        rm -f -- "$target"
+        printf 'Removed %s\n' "$target"
     fi
 
     ln -s -- "$source" "$target"
@@ -42,6 +41,19 @@ for entry in "$dotfiles_dir"/dot-*; do
         link_config "$entry" "$HOME/.$name"
     fi
 done
+
+# Remove links into this repository whose source no longer exists, e.g. after a
+# file was deleted from the repository. Search as deep as the deepest dotfile.
+depth=1
+while IFS= read -r -d '' source; do
+    relative_path="${source#"$dotfiles_dir"/}"
+    slashes="${relative_path//[^\/]/}"
+    (( ${#slashes} + 1 > depth )) && depth=$(( ${#slashes} + 1 ))
+done < <(find "$dotfiles_dir" -path "$dotfiles_dir/.git" -prune -o -path "$dotfiles_dir/dot-*" -type f -print0)
+while IFS= read -r -d '' link; do
+    rm -f -- "$link"
+    printf 'Removed stale link %s\n' "$link"
+done < <(find "$HOME" -maxdepth "$depth" -xtype l -lname "$dotfiles_dir/*" -print0 2>/dev/null)
 
 for script in "$dotfiles_dir"/scripts/*.sh; do
     [[ "$script" == "$dotfiles_dir/scripts/packages.sh" ]] && continue

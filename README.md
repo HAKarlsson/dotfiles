@@ -18,8 +18,9 @@ pinentry and PC/SC smartcard support. If sudo is missing, install it as root
 and grant your user sudo access before running the installer.
 
 Keep the repository in its installed location: `dot-*` files are symlinked into
-your home directory. Existing files are moved to a `.backup` path; an existing
-backup is never overwritten.
+your home directory. Existing files at those paths are deleted and replaced by
+the links, without a backup. Links into the repository whose file no longer
+exists, for example after a file is removed from the repository, are deleted.
 
 Application-specific setup lives in `scripts/` and runs after the dotfiles are
 linked. GnuPG setup downloads the public key from keys.openpgp.org, checks that
