@@ -1,9 +1,17 @@
+# The laptop is not on all the time: the timer catches up at the next login,
+# often before the network is up. Wait up to 5 minutes for a connection and
+# retry a failed backup every 30 minutes; notify only when all 4 tries fail.
 [Unit]
 Description=Back up the home folder with restic
 OnFailure=restic-backup-failed.service
+StartLimitIntervalSec=6h
+StartLimitBurst=4
 
 [Service]
 Type=oneshot
+ExecStartPre=/usr/bin/nm-online --quiet --timeout=300
 ExecStart=%h/.local/bin/backup
+Restart=on-failure
+RestartSec=30min
 Nice=19
 IOSchedulingClass=idle

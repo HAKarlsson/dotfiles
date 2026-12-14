@@ -108,4 +108,7 @@ bash optional/restic.sh
   `backup` runs a backup and forgets old snapshots (7 daily, 4 weekly,
   12 monthly). With arguments it runs restic against the repository, for
   example `backup snapshots` or `backup restore latest --target ~/restore`.
-  A failed scheduled backup shows a desktop notification.
+  The timer runs daily and, when the laptop was off or asleep, at the next
+  login. Each run waits up to 5 minutes for a network connection and a failed
+  run is retried every 30 minutes; a desktop notification appears when all 4
+  tries fail.
