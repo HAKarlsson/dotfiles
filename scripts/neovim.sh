@@ -1,9 +1,13 @@
 #!/usr/bin/env bash
 # Build and install Neovim from source at a pinned tag into ~/.local.
-# Debian 13 ships Neovim 0.10, which lacks the built-in vim.pack plugin manager.
+# Debian's Neovim is too old for the built-in vim.pack plugin manager.
+# The tag is in manifest.
 set -euo pipefail
 
-NEOVIM_VERSION="${NEOVIM_VERSION:-v0.13.0}"
+manifest="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)/manifest"
+# Print a value from manifest.
+pin() { sed -n "s/^$1=//p" "$manifest"; }
+NEOVIM_VERSION="${NEOVIM_VERSION:-$(pin NEOVIM_VERSION)}"
 prefix="$HOME/.local"
 src_dir="$HOME/.local/src/neovim"
 nvim="$prefix/bin/nvim"

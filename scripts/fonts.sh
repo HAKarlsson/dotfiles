@@ -1,11 +1,14 @@
 #!/usr/bin/env bash
 # Install the Source Code Pro font (used by Alacritty) from a pinned,
-# checksummed Adobe release. Debian does not package it.
+# checksummed Adobe release (manifest). Debian does not package it.
 set -euo pipefail
 
-SCP_VERSION="2.042R-u/1.062R-i/1.026R-vf"
-SCP_ASSET="OTF-source-code-pro-2.042R-u_1.062R-i.zip"
-SCP_SHA256="754a2e3ebb945ae905d720ac5896b3b34acc9546dd6551ef9536869788629dae"
+manifest="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)/manifest"
+# Print a value from manifest.
+pin() { sed -n "s/^$1=//p" "$manifest"; }
+SCP_VERSION="${SCP_VERSION:-$(pin SCP_VERSION)}"
+SCP_ASSET="${SCP_ASSET:-$(pin SCP_ASSET)}"
+SCP_SHA256="${SCP_SHA256:-$(pin SCP_SHA256)}"
 font_dir="${XDG_DATA_HOME:-"$HOME/.local/share"}/fonts/SourceCodePro"
 stamp="$font_dir/.version"
 

@@ -1,9 +1,13 @@
 #!/usr/bin/env bash
-# Install the texlab LaTeX language server from a pinned, checksummed release.
+# Install the texlab LaTeX language server from a pinned, checksummed release
+# (manifest).
 set -euo pipefail
 
-TEXLAB_VERSION="v5.26.0"
-TEXLAB_SHA256="8697bd5e479d4584b14b7eed5c320c80ec4e1d91ebefbb6801e6bf38e9971300"
+manifest="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)/manifest"
+# Print a value from manifest.
+pin() { sed -n "s/^$1=//p" "$manifest"; }
+TEXLAB_VERSION="${TEXLAB_VERSION:-$(pin TEXLAB_VERSION)}"
+TEXLAB_SHA256="${TEXLAB_SHA256:-$(pin TEXLAB_SHA256)}"
 bin="$HOME/.local/bin/texlab"
 
 if [[ "$(uname -m)" != "x86_64" ]]; then

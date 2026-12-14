@@ -1,0 +1,29 @@
+# Versions of the software the scripts install from source or upstream
+# releases. The scripts read these values; to upgrade, change them here.
+# A value set in the environment overrides the one here, for example
+# NEOVIM_VERSION=v0.12.7 bash scripts/neovim.sh.
+
+# Neovim, built from source (scripts/neovim.sh): a tag of neovim/neovim.
+NEOVIM_VERSION=v0.13.0
+
+# texlab LaTeX language server (scripts/texlab.sh): a release of latex-lsp/texlab
+# and the SHA-256 of its texlab-x86_64-linux.tar.gz.
+TEXLAB_VERSION=v5.26.0
+TEXLAB_SHA256=8697bd5e479d4584b14b7eed5c320c80ec4e1d91ebefbb6801e6bf38e9971300
+
+# Source Code Pro font (scripts/fonts.sh): a release of adobe-fonts/source-code-pro,
+# the asset downloaded from it and the asset's SHA-256.
+SCP_VERSION=2.042R-u/1.062R-i/1.026R-vf
+SCP_ASSET=OTF-source-code-pro-2.042R-u_1.062R-i.zip
+SCP_SHA256=754a2e3ebb945ae905d720ac5896b3b34acc9546dd6551ef9536869788629dae
+
+# holbuild (optional/holbuild.sh): "latest" builds the newest release tag of
+# HOL-Theorem-Prover/holbuild; a tag such as v0.15.70 pins it.
+HOLBUILD_VERSION=latest
+
+# Poly/ML (optional/polyml.sh): "holbuild" builds the repository and tag the
+# installed holbuild release builds against (its
+# .github/actions/setup-polyml/action.yml). Set both to pin another one, for
+# example POLYML_REPO=https://github.com/polyml/polyml.git, POLYML_VERSION=v5.9.2.
+POLYML_REPO=holbuild
+POLYML_VERSION=holbuild
