@@ -1,15 +1,15 @@
 {
   "plugins": {
     "fzf-lua": {
-      "rev": "ab9617d6f61075aec53d648416d61aa9c0b1f8cf",
+      "rev": "eabc3960f3b6748f4d799ab7d5774538b5150f4c",
       "src": "https://github.com/ibhagwan/fzf-lua"
     },
     "gitsigns.nvim": {
-      "rev": "c932f605baf74156ecfd2f6de4e498cdb815e310",
+      "rev": "2f3c87732513b4a849e87936b9d077288167f94b",
       "src": "https://github.com/lewis6991/gitsigns.nvim"
     },
     "nvim-tree.lua": {
-      "rev": "63b7330372413763319678e97cd8fba525d64994",
+      "rev": "61f0f36f1bca2447b5c96b7e147c20ad5aa53a70",
       "src": "https://github.com/nvim-tree/nvim-tree.lua"
     }
   }
