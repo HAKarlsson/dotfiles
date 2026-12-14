@@ -14,6 +14,7 @@ packages=(
     pinentry-curses
     ripgrep
     scdaemon
+    shellcheck
     tmux
     unattended-upgrades
     unzip
