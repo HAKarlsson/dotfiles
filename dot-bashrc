@@ -1,3 +1,4 @@
+# shellcheck shell=bash
 [[ $- != *i* ]] && return
 
 # Bash configuration
@@ -30,16 +31,20 @@ export EDITOR=nvim
 export VISUAL=nvim
 
 # GPG / SSH
-export GPG_TTY=$(tty)
-export SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)
+GPG_TTY=$(tty)
+export GPG_TTY
+SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)
+export SSH_AUTH_SOCK
 gpgconf --launch gpg-agent
 gpg-connect-agent updatestartuptty /bye > /dev/null
 
 # Rootless Docker, if installed
 if command -v dockerd-rootless.sh >/dev/null 2>&1; then
-    export DOCKER_HOST=unix:///run/user/$(id -u)/docker.sock
+    DOCKER_HOST="unix:///run/user/$(id -u)/docker.sock"
+    export DOCKER_HOST
 fi
 
 if [[ -r "$HOME/.opam/opam-init/init.sh" ]]; then
+    # shellcheck source=/dev/null
     . "$HOME/.opam/opam-init/init.sh"
 fi

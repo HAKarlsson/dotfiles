@@ -43,6 +43,7 @@ store() { # store KEY LABEL VALUE
 bucket=''
 region='fr-par'
 if [[ -r "$config/repository" ]]; then
+    # shellcheck source=/dev/null
     . "$config/repository"
     bucket="${RESTIC_REPOSITORY##*/}"
     region="$S3_REGION"

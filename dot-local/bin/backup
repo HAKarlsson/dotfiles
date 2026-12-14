@@ -12,6 +12,7 @@ if [[ ! -r "$config/repository" ]]; then
     exit 1
 fi
 # Defines RESTIC_REPOSITORY and S3_REGION.
+# shellcheck source=/dev/null
 . "$config/repository"
 
 secret() {
